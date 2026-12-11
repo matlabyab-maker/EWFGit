@@ -1,0 +1,51 @@
+EWFGit — Change and Requirements Ledger
+Build iteration: Smart project import 1.2
+
+IMPLEMENTED IN THIS VERSION
+- GitHub token verification using the official GitHub REST API.
+- GitHub Setup / Developer Token includes a dedicated inline field to manually type or paste an already-created token, then verify and securely save it; token is not saved before successful verification.
+- Encrypted local token storage using Android Keystore AES-GCM; Disconnect clears stored preferences.
+- Accessible repository listing (up to 1,000 repositories per refresh), including public/private labels.
+- Local repository search.
+- Browse repository root, directories, and parent directories.
+- Import a local project folder selected through Android's Storage Access Framework.
+- Recursively compare local file/folder paths with the selected GitHub repository before writing.
+- Show a preview of new files, same-path files to be replaced, matching folders to be merged, and type conflicts; require explicit user confirmation before any upload.
+- Replace only same-path files after confirmation; add nonmatching files; preserve unrelated remote files and folders.
+- Upload imported files sequentially through GitHub Contents API; each uploaded file creates its own GitHub commit.
+- Limit individual uploads to 25 MiB and report per-file failures.
+- Search within the currently loaded repository directory.
+- Recent commit history (up to 20 entries).
+- Open the selected repository's ZIP archive URL in the browser.
+- Project-specific EWFGit launcher icon.
+- INTERNET permission; Android backup disabled to avoid backing up token preferences.
+- GitHub Actions manual build choices: debug, release, bundle, all; push and pull-request builds run Debug.
+- Project folder depth target: no more than three nested folders beneath the project root.
+- Frequently edited files are separated by role: MainActivity.kt is in app/java; app/build.gradle.kts is at the app module root; AndroidManifest.xml remains in app/src/main; root build.gradle.kts remains at project root.
+- Android Gradle source sets map app/java as the Kotlin/Java source directory and app/resources as the Android resource directory.
+
+NOT IMPLEMENTED YET
+- Create remote repository.
+- Delete remote repository or files.
+- Add individual files/folders manually outside the project-folder import flow.
+- Rename remote repository.
+- Clone/download repository directly into app storage.
+- Google Drive / OneDrive integration.
+- Download Actions artifacts or historical build outputs into device storage.
+- Export repository list as an actual .txt file (current button displays a report dialog).
+
+PARTIAL / NEEDS TESTING
+- Fine-grained Personal Access Token permissions and organization approval depend on GitHub account/repository policy; test with the user's own token.
+- Import requires Contents: Read and write. A read-only token continues to support browsing but cannot upload/replace files.
+- Repository listing is capped at 1,000 entries per refresh (10 pages × 100).
+- ZIP download currently opens the GitHub archive URL in an external browser; it does not save directly inside the app.
+- GitHub Actions YAML includes debug, unsigned release APK, and unsigned release AAB workflows; verify all four manual choices in the repository's Actions page.
+- Android build has not been run in this environment because a local Android SDK/Gradle installation is unavailable. The custom app/java source-set mapping and the new SAF/GitHub import code therefore still need confirmation by GitHub Actions. Run the workflow to verify compilation and APK output.
+- The import uses one Contents API commit per file rather than one combined commit. Very large repositories may encounter GitHub API rate limits.
+- Empty local folders cannot be represented in GitHub because Git does not track empty directories.
+
+SECURITY NOTES
+- Never paste a GitHub token into chat, commit it, or put it in source code.
+- Use a fine-grained token with Metadata: Read-only and Contents: Read-only for read/browse operations; select the repositories to grant.
+- Revoke any token that is exposed.
+- Remote file writes are limited to the confirmed project-folder Import workflow. Remote deletion and repository create/rename operations remain disabled.
