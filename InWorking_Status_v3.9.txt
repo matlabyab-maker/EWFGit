@@ -1,0 +1,29 @@
+InWorking 3.9 — Change Report
+
+IMPLEMENTED
+- Added Text Editor under Cloudflare > Features.
+- Added Open Text File and New Text File actions.
+- Opens UTF-8 text files selected through Android's Storage Access Framework.
+- Detects common extensions and displays an editor mode label for TXT, JSON, XML, HTML, CSS, JavaScript, Kotlin, Java, Python, Markdown, YAML, Shell, Gradle, CSV, INI, Properties and TOML.
+- Provides a monospaced multiline editor with Open, Save and Close actions.
+- Save opens Android's document-creation picker so the user chooses the destination and filename.
+- Uses Android's document picker; no broad storage permission was added.
+- Rejects files larger than 10 MB and files containing NUL bytes as likely binary files.
+- Updated app version to 3.9 (versionCode 22).
+
+NOT IMPLEMENTED
+- Full syntax coloring / language-server features / code completion. The editor uses a general monospaced text surface and selects a language-mode label based on extension.
+- Editing binary formats such as images, PDF, DOCX or APK. This tool is for text-based formats only.
+
+NEEDS TESTING
+- Build with Android Gradle Plugin / Kotlin toolchain in GitHub Actions.
+- On-device opening, editing and saving of TXT, JSON, XML, HTML, JS and Kotlin files.
+- Verify the document picker behavior with the device's installed file provider.
+
+CHANGED FILES
+- app/src/main/java/MainActivity.kt — Text Editor UI, extension detection, document open/save flows.
+- app/build.gradle — versionName 3.9 and versionCode 22.
+- InWorking_Status_v3.9.txt — this change report.
+
+BUILD STATUS
+- assembleDebug was not run: this ZIP does not contain Gradle Wrapper scripts and the environment has no installed Gradle command.

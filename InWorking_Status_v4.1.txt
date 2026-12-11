@@ -1,0 +1,22 @@
+InWorking 4.1 - File Creator
+
+IMPLEMENTED
+- Added File Creator to Cloudflare > Features.
+- Added filename, output format, and purpose/specification inputs.
+- Uses the existing authenticated Cloudflare Worker /v1/assistant endpoint to generate text-based file contents.
+- Displays generated contents in the same File Creator panel.
+- Added Save to Device using Android Storage Access Framework (Save As), allowing the user to choose a destination.
+- Added output MIME mappings for common text-based formats.
+- Updated Android versionName to 4.1 and versionCode to 24.
+
+NOT IMPLEMENTED / LIMITATIONS
+- This version creates text-based file contents. It does not generate binary media or true binary Office/PDF documents.
+- It depends on the existing Cloudflare Worker connection, AI binding, model availability, and remaining free Workers AI allowance.
+- No paid fallback or automatic billing path was added.
+- The app does not create a public download URL; the generated content is shown in the same panel and saved locally through Android's Save As picker.
+
+NEEDS TESTING
+- Build with GitHub Actions / assembleDebug.
+- Test AI generation with the configured Worker and free allowance.
+- Test Save to Device with Downloads and another document provider.
+- Validate each selected format's output with an appropriate parser/editor.

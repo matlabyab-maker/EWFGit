@@ -1,0 +1,18 @@
+InWorking 3.6 — UI change ledger
+
+IMPLEMENTED IN SOURCE
+- Downloads button moved from the top address row to the bottom toolbar.
+- Downloads is placed immediately beside the new Copy/Past vertical group.
+- Copy and Past are stacked vertically, styled like Text Size and Full Screen.
+- Removed the former standalone Copy and Past placements.
+- Preserved the existing copy(), paste(), and downloads() handlers.
+- Preserved Downloads status indicator by binding downloadsButton to the moved button.
+- Android versionName: 3.6; versionCode: 19.
+
+NOT IMPLEMENTED
+- No unrelated browser or Cloudflare functionality was changed.
+
+PARTIAL / NEEDS TESTING
+- Visual fit and touch targets need testing on the user's Android screen size/orientation.
+- Android Gradle build was not run in this environment (no Gradle executable or wrapper in the supplied project archive).
+- No installation or runtime test has been performed.

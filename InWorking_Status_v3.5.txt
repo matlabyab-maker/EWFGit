@@ -1,0 +1,62 @@
+InWorking 3.5 — دفتر وضعیت و الزامات
+تاریخ: 2026-12-09
+
+هدف این تحویل
+- افزودن Index Editor به مدیریت کد Worker در بخش Cloudflare Features.
+- حفظ قابلیت‌های قبلی Last Index و Replace Index.
+
+تغییرات این نسخه
+1. app/src/main/java/MainActivity.kt
+   - افزودن گزینه Index Editor کنار Last Index و Replace Index برای هر Worker انتخاب‌شده.
+   - دریافت متن کامل ماژول اصلی از Cloudflare و نمایش آن در ویرایشگر چندخطی.
+   - امکان ویرایش و Copy کل متن.
+   - دکمه Save پیش‌نویس را به‌صورت محلی و جداگانه برای هر Worker ذخیره می‌کند؛ Save به‌تنهایی کد را منتشر نمی‌کند.
+   - دکمه Deploy پس از تأیید کاربر، متن ویرایش‌شده را از مسیر موجود به Cloudflare می‌فرستد.
+   - در شکست Deploy، دلیل خطا نمایش داده می‌شود و پیش‌نویس روی دستگاه باقی می‌ماند.
+2. app/build.gradle
+   - versionName به 3.5 و versionCode به 18 ارتقا یافت.
+3. README.md
+   - مستندات Index Editor و رفتار Save/Deploy به‌روز شد.
+
+فایل‌های تغییرکرده
+- app/src/main/java/MainActivity.kt
+- app/build.gradle
+- README.md
+- InWorking_Status_v3.5.txt (این فایل)
+
+فایل‌های حفظ‌شده
+- cloudflare-worker/src/index.js و تمام مسیرهای فعلی Worker؛ endpoint تازه‌ای اضافه نشد.
+- AndroidManifest.xml، آیکون‌ها، Gradle settings، GitHub Actions و سایر کدهای مرورگر.
+- Last Index و Replace Index و گزارش چشمک‌زن سبز/قرمز قبلی.
+
+الزامات و وضعیت
+
+پیاده‌سازی‌شده در سورس
+1. انتخاب Worker از فهرست حساب Cloudflare.
+2. دریافت منبع کامل ماژول اصلی برای Index Editor.
+3. ویرایش متن، Copy و ذخیره پیش‌نویس محلی با کلید جداگانه برای هر Worker.
+4. Deploy با تأیید صریح کاربر از طریق endpoint موجود /v1/cloudflare/index.
+5. نگه‌داشتن پیش‌نویس در صورت شکست Deploy و نمایش علت برگشتی.
+6. حفظ تنظیمات و Bindingهای Worker از طریق به‌روزرسانی محتوای اسکریپت.
+
+نیازمند تنظیم در Cloudflare
+1. Worker پل ارتباطی باید endpointهای فعلی /v1/cloudflare/index را داشته باشد.
+2. CLOUDFLARE_ACCOUNT_ID و Secret با نام CLOUDFLARE_API_TOKEN باید تنظیم باشند.
+3. توکن باید Workers Scripts Read برای دریافت Index و Workers Scripts Write برای Deploy داشته باشد.
+4. APP_ACCESS_TOKEN برنامه باید معتبر باشد.
+5. توکن مدیریتی نباید داخل APK یا کد Android قرار گیرد؛ فقط در Secret محیط Worker پل ارتباطی نگهداری شود.
+
+نیازمند آزمایش / هنوز تأیید نشده
+1. Build واقعی Android با assembleDebug در این محیط اجرا نشده است؛ Gradle wrapper در ZIP موجود نیست و Gradle سیستم نیز در دسترس نبود.
+2. عملکرد ویرایشگر روی دستگاه Android واقعی و اندازه‌های مختلف صفحه آزمایش نشده است.
+3. دریافت و Deploy واقعی به حساب Cloudflare کاربر آزمایش نشده است.
+4. مجوزهای توکن، اتصال اینترنت و پاسخ API باید در اجرای واقعی بررسی شوند.
+5. GitHub Actions پس از Push باید بررسی شود.
+
+ساختار اصلی پروژه حفظ شده و عمق پوشه‌های اصلی افزایش نیافته است.
+
+اصلاح چیدمان منوی Cloudflare
+- ورودی Cloudflare در Setup با عنوان «Cloudflare | تنظیمات و امکانات» نمایش داده می‌شود.
+- تمام دسترسی‌های اصلی Cloudflare از مسیر Setup ← Cloudflare در دسترس هستند.
+- در منوی اصلی Cloudflare فقط دو بخش Settings و Features دیده می‌شود؛ تنظیم اتصال، مدیریت Worker و Secretها، Sct، Last News، Tv_Rd، Build It، دستیار/تحلیل تصویر و ابزارهای Index در زیرمجموعه‌های همین دو بخش قرار دارند.
+- عنوان دو بخش برای روشن‌تر شدن جایگاه آن‌ها اصلاح شد؛ منطق و عملکرد دکمه‌های موجود تغییر نکرد.
