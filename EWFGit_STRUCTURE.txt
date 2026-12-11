@@ -1,0 +1,17 @@
+EWFGit - File Organization
+
+This version separates frequently edited files by responsibility and keeps the project shallow.
+
+- app/java/MainActivity.kt
+  Main application Kotlin code. The app module maps this directory as its Java/Kotlin source set.
+- app/build.gradle.kts
+  Android app-module build configuration.
+- app/src/main/AndroidManifest.xml
+  Android manifest in its standard location.
+- build.gradle.kts
+  Root Gradle plugin/version configuration.
+- app/resources/drawable/ic_ewfgit.xml
+  App launcher icon resources, mapped by the app module source set.
+
+No Gradle file or AndroidManifest.xml was moved away from its appropriate Gradle/Android location.
+The intended maximum directory depth is three nested folders below the project root.
